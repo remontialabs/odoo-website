@@ -1,0 +1,16 @@
+# Copyright 2026 Daniel Cejudo Echeverry (RemontiaLabs)
+# License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+{
+    "name": "Website Google Fonts Privacy",
+    "summary": "Stop visitors' browsers from connecting to Google Fonts",
+    "version": "18.0.1.0.0",
+    "category": "Website",
+    "website": "https://github.com/remontialabs/odoo-website",
+    "author": "RemontiaLabs",
+    "maintainers": ["DCEtech"],
+    "license": "LGPL-3",
+    "development_status": "Beta",
+    "depends": ["website"],
+    "data": ["views/website_templates.xml"],
+    "installable": True,
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Daniel Cejudo Echeverry (RemontiaLabs)
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <template
+        id="layout"
+        name="Remove Google Fonts preconnect"
+        inherit_id="website.layout"
+        priority="99"
+    >
+        <xpath
+            expr="//link[@rel='preconnect'][@href='https://fonts.gstatic.com/']"
+            position="replace"
+        />
+    </template>
+</odoo>
