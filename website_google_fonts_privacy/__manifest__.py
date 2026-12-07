@@ -11,6 +11,7 @@
     "license": "LGPL-3",
     "development_status": "Beta",
     "depends": ["website"],
-    "data": ["views/website_templates.xml"],
+    "data": ["data/ir_cron.xml", "views/website_templates.xml"],
+    "post_init_hook": "post_init_hook",
     "installable": True,
 }
