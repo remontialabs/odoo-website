@@ -1,11 +1,8 @@
-
-
 # RemontiaLabs website addons
 <!-- /!\ Non OCA Context : Set here the badge of your runbot / runboat instance. -->
 [![Pre-commit Status](https://github.com/remontialabs/odoo-website/actions/workflows/pre-commit.yml/badge.svg?branch=18.0)](https://github.com/remontialabs/odoo-website/actions/workflows/pre-commit.yml?query=branch%3A18.0)
 [![Build Status](https://github.com/remontialabs/odoo-website/actions/workflows/test.yml/badge.svg?branch=18.0)](https://github.com/remontialabs/odoo-website/actions/workflows/test.yml?query=branch%3A18.0)
-[RemontiaLabs](https://remontialabs.com) implements, hosts and maintains Odoo for
-small and medium-sized businesses.
+<!-- /!\ Non OCA Context : Set here the badge of your translation instance. -->
 
 <!-- /!\ do not modify above this line -->
 
@@ -32,4 +29,6 @@ policy. Consult each module's `__manifest__.py` file, which contains a `license`
 that explains its license.
 
 ----
-<!-- /!\ Non OCA Context : Set here the full description of your organization. -->
+
+[RemontiaLabs](https://remontialabs.com) implements, hosts and maintains Odoo for
+small and medium-sized businesses.
