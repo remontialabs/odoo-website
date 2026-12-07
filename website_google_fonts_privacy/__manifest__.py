@@ -9,6 +9,7 @@
     "author": "RemontiaLabs",
     "maintainers": ["DCEtech"],
     "license": "LGPL-3",
+    "images": ["static/description/main_screenshot.png"],
     "development_status": "Beta",
     "depends": ["website"],
     "data": ["data/ir_cron.xml", "views/website_templates.xml"],
