@@ -1,0 +1,36 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_google_fonts_privacy
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 20:12+0000\n"
+"PO-Revision-Date: 2026-12-07 20:12+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: website_google_fonts_privacy
+#: model:ir.model,name:website_google_fonts_privacy.model_web_editor_assets
+msgid "Assets Utils"
+msgstr ""
+
+#. module: website_google_fonts_privacy
+#: model:ir.model,name:website_google_fonts_privacy.model_ir_module_module
+msgid "Module"
+msgstr ""
+
+#. module: website_google_fonts_privacy
+#: model:ir.model,name:website_google_fonts_privacy.model_website
+msgid "Website"
+msgstr ""
+
+#. module: website_google_fonts_privacy
+#: model:ir.actions.server,name:website_google_fonts_privacy.ir_cron_localize_google_fonts_ir_actions_server
+msgid "Website: serve Google Fonts locally"
+msgstr ""

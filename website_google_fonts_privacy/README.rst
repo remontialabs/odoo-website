@@ -22,17 +22,80 @@ Website Google Fonts Privacy
 
 |badge1| |badge2| |badge3|
 
-Odoo Website adds a ``preconnect`` hint to ``fonts.gstatic.com`` on
-every page, even when the website does not use any Google Font. Browsers
-act on that hint and open a connection to Google, which receives the
-visitor's IP address without consent.
+Odoo Website makes visitors' browsers connect to Google Fonts in two
+ways:
 
-This module removes that hint.
+- a ``preconnect`` hint to ``fonts.gstatic.com``, added to every page
+  even when the website uses no Google Font;
+- the fonts themselves, imported from ``fonts.googleapis.com`` in the
+  website CSS. A new Odoo 18 website does this out of the box, as its
+  default fonts (Inter and Inter Tight) are served by Google. Many
+  themes do the same.
+
+Each connection sends the visitor's IP address to Google. In the EU, a
+German court ruled that loading Google Fonts this way without the
+visitor's consent breaches the GDPR (LG München I, judgment of 20
+January 2022, 3 O 17493/20).
+
+This module:
+
+- removes the ``preconnect`` hint;
+- serves from the Odoo server every Google Font the website still loads
+  from Google, using Odoo's own "local Google Fonts" feature: the server
+  downloads each font once and stores it as an attachment.
+
+After that, displaying the website's fonts no longer requires visitors'
+browsers to contact Google.
 
 **Table of contents**
 
 .. contents::
    :local:
+
+Usage
+=====
+
+The module works on its own once installed:
+
+1. On install, it schedules the action "Website: serve Google Fonts
+   locally". About a minute later, the fonts the website still loads
+   from Google are downloaded by the server and served by Odoo.
+2. Each time a font is changed in the website editor or a theme is
+   loaded, the action is scheduled again.
+3. The action also runs once a day: it retries failed downloads and
+   covers new websites.
+
+To run it right away: activate the developer mode, go to *Settings >
+Technical > Automation > Scheduled Actions*, open "Website: serve Google
+Fonts locally" and click *Run Manually*.
+
+To check the result, open the website in a private window with the
+browser developer tools, *Network* tab: no request should go to
+``fonts.googleapis.com`` or ``fonts.gstatic.com``, and the fonts should
+be served by your own domain.
+
+Requirements and notes:
+
+- When the action runs, the Odoo server needs outbound HTTPS access to
+  ``fonts.googleapis.com`` and ``fonts.gstatic.com``. If it is blocked,
+  a warning is logged and the fonts keep being served by Google until a
+  later run succeeds.
+- Google Fonts are open source fonts, mostly under the SIL Open Font
+  License 1.1. This module does not ship, modify or sell any font: each
+  server downloads the fonts its own website uses. Each website remains
+  responsible for complying with the license of the fonts it uses.
+
+Known issues / Roadmap
+======================
+
+- Odoo downloads weights 300, 400 and 700 (with italics) only. A font
+  declared with other weights, such as 500 in Inter Tight, falls back to
+  the closest available weight.
+- The website editor still loads font previews from Google for logged-in
+  users who edit the website. Visitors are not affected.
+- Odoo 20.0 already adds the ``preconnect`` hint only when Google Fonts
+  are used, and loads fonts in a different way: a 20.0 version would
+  only need the font localization.
 
 Bug Tracker
 ===========
